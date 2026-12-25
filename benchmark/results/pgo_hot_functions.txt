@@ -1,0 +1,23 @@
+Top 20 hottest functions (PGO instrumentation block counts):
+   Max Block Count |  Total Block Count | Function
+-------------------+--------------------+-------------------------------------------------------------
+     1,169,431,284 |      3,242,801,377 | rhombic::layer_ok
+       297,782,056 |        297,782,056 | <Vec<usize>>::reserve
+       283,773,466 |      1,573,965,126 | <rhombic::GapAssignmentIterator>::next_layer
+       172,715,375 |        334,059,876 | rhombic::duplicates_removed
+       166,517,387 |        260,640,174 | <RawVec<usize> as Drop>::drop
+       155,128,290 |        443,720,040 | <…>::next
+       154,981,264 |        299,822,955 | <…>::try_fold::<…>
+       134,447,042 |        226,935,038 | <…>::from_iter
+       131,598,418 |        158,659,603 | <Vec<Vec<usize>> as Drop>::drop
+       118,321,748 |        164,002,867 | <RawVecInner>::try_allocate_in
+        83,633,806 |         83,633,806 | <&mut rhombic::next_layers::{closure#2}::{closure#0} as FnMut<(&usize,)>>::call_mut
+        83,633,763 |        224,884,932 | <…>::try_fold::<…>
+        72,390,725 |        108,889,268 | <Vec<usize> as core::clone::Clone>::clone
+        65,255,755 |        303,342,806 | <rhombic::GapAssignmentIterator>::advance
+        41,462,644 |         47,229,325 | <…>::fold::<…>
+        38,640,899 |         89,415,065 | rhombic::next_layers
+        36,497,339 |        156,087,906 | <Vec<Vec<usize>> as core::clone::Clone>::clone
+        35,892,210 |         41,664,772 | <Vec<usize> as SpecFromElem>::from_elem::<Global>
+        34,986,161 |         69,968,380 | <Vec<usize>>::remove
+        34,934,398 |         34,934,398 | <Vec<usize> as Drop>::drop

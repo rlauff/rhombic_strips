@@ -12,7 +12,20 @@
 //! loop. The `#[wasm_bindgen]` layer in [`web`] is a thin shell over it.
 
 pub mod lattice;
+mod layer_search;
 pub mod rhombic;
+
+// Existence checks race several searches on OS threads, so they are native-only.
+#[cfg(not(target_arch = "wasm32"))]
+mod beam;
+#[cfg(not(target_arch = "wasm32"))]
+mod race;
+#[cfg(not(target_arch = "wasm32"))]
+mod repair;
+#[cfg(all(not(target_arch = "wasm32"), feature = "sat"))]
+mod sat;
+#[cfg(not(target_arch = "wasm32"))]
+mod sweep;
 
 /// TikZ/pdflatex rendering plus `edges_strip` (the strip's draw edges, used by
 /// both the GUI and the browser). Compiled on every target: `edges_strip` is

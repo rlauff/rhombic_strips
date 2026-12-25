@@ -34,7 +34,7 @@ use serde::{Deserialize, Serialize};
 
 use rhombic_strips::lattice::{FaceId, Lattice};
 use rhombic_strips::plotting;
-use rhombic_strips::rhombic::{extensions, strips};
+use rhombic_strips::rhombic::{extensions, find_strip, strips};
 use rhombic_strips::web::api::{wire_to_faces, WireGraph};
 
 // -- wire messages (match worker.js) -----------------------------------------
@@ -167,36 +167,15 @@ fn run_count(l: &Lattice, cyclic: bool, threads: usize) {
     emit(&serde_json::json!({"type": "done", "count": total, "capped": false}));
 }
 
-/// Parallel existence over DFS seeds: first strip found by any thread, with
-/// its skeleton so the browser can display it (native `strip_exists` only
-/// returns a bool). A shared flag makes the other workers bail out at their
-/// next path instead of finishing their subtree.
+/// Existence, with the strip's skeleton so the browser can display it. Runs
+/// the races of `rhombic::find_strip`; there is no meaningful count of work
+/// done, so the ticker only keeps the connection alive.
 fn run_exists(l: &Lattice, cyclic: bool, threads: usize) {
-    let seeds = l.ham_path_seeds(cyclic, threads * 16);
-    note(&format!(
-        "searching on {} threads across {} search branches…",
-        threads,
-        seeds.len()
-    ));
-    let tried = Arc::new(AtomicUsize::new(0));
+    note(&format!("searching on {} threads…", threads));
     let done = Arc::new(AtomicBool::new(false));
-    let ticker = spawn_ticker(tried.clone(), done.clone());
+    let ticker = spawn_ticker(Arc::new(AtomicUsize::new(0)), done.clone());
 
-    let max_dim = l.dim();
-    let flag = Arc::new(AtomicBool::new(false));
-    let found = seeds.into_par_iter().find_map_any(|paths| {
-        for path in paths {
-            if flag.load(Ordering::Relaxed) {
-                return None; // another worker already found one
-            }
-            tried.fetch_add(1, Ordering::Relaxed);
-            if let Some(strip) = extensions(vec![path], l, max_dim, cyclic).next() {
-                flag.store(true, Ordering::Relaxed);
-                return Some(strip);
-            }
-        }
-        None
-    });
+    let found = find_strip(l, cyclic);
 
     done.store(true, Ordering::Relaxed);
     let _ = ticker.join();

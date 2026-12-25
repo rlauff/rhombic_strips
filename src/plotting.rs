@@ -5,6 +5,7 @@ use std::io::Write;
 use std::process::Command;
 
 use crate::lattice::{FaceId, Lattice};
+use crate::layer_search::bridges_used;
 use crate::rhombic::{Layer, Strip};
 
 /// Edges of a rhombic strip as pairs of face ids.
@@ -25,12 +26,8 @@ pub fn edges_strip(
                 edges.push((layer[0], x));
             }
         }
-        let bridges: Vec<FaceId> = (0..layer.len().saturating_sub(1))
-            .map(|x| {
-                l.bridge(layer[x], layer[x + 1])
-                    .expect("strip layer without bridge between consecutive faces")
-            })
-            .collect();
+        let bridges = bridges_used(layer, &layers[k + 1], l)
+            .expect("strip layer without bridge between consecutive faces");
 
         // the bridge at index i covers layer[i] and layer[i+1]
         for i in 0..bridges.len() {

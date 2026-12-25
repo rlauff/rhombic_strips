@@ -12,6 +12,9 @@ crate-type = ["cdylib", "rlib"]
 # uses `--no-default-features` so login nodes never compile egui/eframe.
 default = ["gui"]
 gui = ["dep:egui", "dep:eframe"]
+# Adds a SAT thread to the native existence check. Opt-in because it builds
+# CaDiCaL from source, which needs a C++ compiler and clang (for bindgen).
+sat = ["dep:rustsat", "dep:rustsat-cadical"]
 
 [[bin]]
 name = "rhombic_strips"
@@ -21,6 +24,14 @@ required-features = ["gui"]
 [[bin]]
 name = "strip_stream"
 path = "src/bin/strip_stream.rs"
+
+[[example]]
+name = "pgo_workload"
+path = "benchmark/workload.rs"
+
+[[example]]
+name = "existence"
+path = "benchmark/existence.rs"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -34,3 +45,5 @@ js-sys = "0.3"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 rayon = "1.8"
+rustsat = { version = "0.7.5", default-features = false, optional = true }
+rustsat-cadical = { version = "0.7.5", optional = true }

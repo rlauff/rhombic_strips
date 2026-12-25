@@ -1,0 +1,540 @@
+{
+  "date": "2026-12-16T14:39:35.601349+00:00",
+  "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)\nbinary: rustc\ncommit-hash: 2d8144b7880597b6e6d3dfd63a9a9efae3f533d3\ncommit-date: 2026-07-07\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.0\nLLVM version: 22.1.6",
+  "llvm_profdata": "LLVM (http://llvm.org/):\n  LLVM version 22.1.6-rust-1.97.0-stable\n  Optimized build.",
+  "cpu": "AMD Ryzen 7 260 w/ Radeon 780M Graphics",
+  "git_commit": "6d536420a0988a77c68bb2bdc6b32d94706f1944",
+  "git_status": "M Cargo.toml\n M README.md\n M src/rhombic.rs\n?? benchmark/\n?? tests/",
+  "threads": [
+    1,
+    8
+  ],
+  "samples": 5,
+  "sample_seconds": 0.35,
+  "timeout": 5.0,
+  "builds": {
+    "instrumented": {
+      "seconds": 4.935715228002664,
+      "flags": [
+        "-Cprofile-generate=/home/robert/Code/Rhombic Strips/rhombic_strips/target/pgo/profiles-prwcwps8"
+      ]
+    },
+    "optimized": {
+      "seconds": 5.600380275001953,
+      "flags": [
+        "-Cprofile-use=/home/robert/Code/Rhombic Strips/rhombic_strips/target/pgo/profiles-prwcwps8/merged.profdata",
+        "-Cllvm-args=-pgo-warn-missing-function",
+        "-Cdebuginfo=2",
+        "-Cstrip=none"
+      ]
+    }
+  },
+  "calibration": [
+    {
+      "name": "boolean_5/count/linear/1t",
+      "case": {
+        "lattice": "boolean_5",
+        "mode": "count",
+        "shape": "linear",
+        "train": true
+      },
+      "threads": 1,
+      "train_iterations": 1,
+      "iterations": 2,
+      "result": 153840,
+      "single_seconds": 0.551162502,
+      "batch_seconds": 0.551842186
+    },
+    {
+      "name": "boolean_5/count/linear/8t",
+      "case": {
+        "lattice": "boolean_5",
+        "mode": "count",
+        "shape": "linear",
+        "train": true
+      },
+      "threads": 8,
+      "train_iterations": 1,
+      "iterations": 2,
+      "result": 153840,
+      "single_seconds": 0.555534526,
+      "batch_seconds": 0.569410913
+    },
+    {
+      "name": "boolean_5/count/cyclic/1t",
+      "case": {
+        "lattice": "boolean_5",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": true
+      },
+      "threads": 1,
+      "train_iterations": 5,
+      "iterations": 9,
+      "result": 20640,
+      "single_seconds": 0.073669269,
+      "batch_seconds": 0.364004824
+    },
+    {
+      "name": "boolean_5/count/cyclic/8t",
+      "case": {
+        "lattice": "boolean_5",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": true
+      },
+      "threads": 8,
+      "train_iterations": 5,
+      "iterations": 9,
+      "result": 20640,
+      "single_seconds": 0.07490691,
+      "batch_seconds": 0.382898413
+    },
+    {
+      "name": "cube4d/sequential/linear/1t",
+      "rejected": "Command '['/home/robert/Code/Rhombic Strips/rhombic_strips/target/pgo/instrumented/x86_64-unknown-linux-gnu/release/examples/pgo_workload', '/home/robert/Code/Rhombic Strips/rhombic_strips/lattices/cube4d', 'sequential', 'linear', '1']' timed out after 5.0 seconds"
+    },
+    {
+      "name": "cube4d/sequential/cyclic/1t",
+      "rejected": "Command '['/home/robert/Code/Rhombic Strips/rhombic_strips/target/pgo/instrumented/x86_64-unknown-linux-gnu/release/examples/pgo_workload', '/home/robert/Code/Rhombic Strips/rhombic_strips/lattices/cube4d', 'sequential', 'cyclic', '1']' timed out after 5.0 seconds"
+    },
+    {
+      "name": "cube4d/exists/linear/1t",
+      "case": {
+        "lattice": "cube4d",
+        "mode": "exists",
+        "shape": "linear",
+        "train": true
+      },
+      "threads": 1,
+      "train_iterations": 30,
+      "iterations": 44,
+      "result": 1,
+      "single_seconds": 0.012166933,
+      "batch_seconds": 0.351747031
+    },
+    {
+      "name": "cube4d/exists/linear/8t",
+      "case": {
+        "lattice": "cube4d",
+        "mode": "exists",
+        "shape": "linear",
+        "train": true
+      },
+      "threads": 8,
+      "train_iterations": 1,
+      "iterations": 3,
+      "result": 1,
+      "single_seconds": 1.085437043,
+      "batch_seconds": 1.320652601
+    },
+    {
+      "name": "int_partitions_ref_10/count/cyclic/1t",
+      "case": {
+        "lattice": "int_partitions_ref_10",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": true
+      },
+      "threads": 1,
+      "train_iterations": 16,
+      "iterations": 25,
+      "result": 540,
+      "single_seconds": 0.022657926,
+      "batch_seconds": 0.346308358
+    },
+    {
+      "name": "int_partitions_ref_10/count/cyclic/8t",
+      "case": {
+        "lattice": "int_partitions_ref_10",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": true
+      },
+      "threads": 8,
+      "train_iterations": 17,
+      "iterations": 26,
+      "result": 540,
+      "single_seconds": 0.02166281,
+      "batch_seconds": 0.364690778
+    },
+    {
+      "name": "fence_distributed_7/count/cyclic/1t",
+      "case": {
+        "lattice": "fence_distributed_7",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": false
+      },
+      "threads": 1,
+      "train_iterations": 1674,
+      "iterations": 2024,
+      "result": 32,
+      "single_seconds": 0.000294993,
+      "batch_seconds": 0.347543893
+    },
+    {
+      "name": "fence_distributed_7/count/cyclic/8t",
+      "case": {
+        "lattice": "fence_distributed_7",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": false
+      },
+      "threads": 8,
+      "train_iterations": 1649,
+      "iterations": 478,
+      "result": 32,
+      "single_seconds": 0.000307196,
+      "batch_seconds": 0.343799515
+    },
+    {
+      "name": "boolean_6/count/cyclic/1t",
+      "rejected": "Command '['/home/robert/Code/Rhombic Strips/rhombic_strips/target/pgo/instrumented/x86_64-unknown-linux-gnu/release/examples/pgo_workload', '/home/robert/Code/Rhombic Strips/rhombic_strips/lattices/boolean_6', 'count', 'cyclic', '1']' timed out after 5.0 seconds"
+    },
+    {
+      "name": "boolean_6/count/cyclic/8t",
+      "rejected": "Command '['/home/robert/Code/Rhombic Strips/rhombic_strips/target/pgo/instrumented/x86_64-unknown-linux-gnu/release/examples/pgo_workload', '/home/robert/Code/Rhombic Strips/rhombic_strips/lattices/boolean_6', 'count', 'cyclic', '1']' timed out after 5.0 seconds"
+    }
+  ],
+  "results": [
+    {
+      "name": "boolean_5/count/linear/1t",
+      "case": {
+        "lattice": "boolean_5",
+        "mode": "count",
+        "shape": "linear",
+        "train": true
+      },
+      "threads": 1,
+      "train_iterations": 1,
+      "iterations": 2,
+      "result": 153840,
+      "single_seconds": 0.551162502,
+      "batch_seconds": 0.551842186,
+      "optimized_seconds": [
+        0.618631532,
+        0.620907036,
+        0.61704041,
+        0.618779308,
+        0.658558141
+      ],
+      "optimized_median": 0.618779308
+    },
+    {
+      "name": "boolean_5/count/linear/8t",
+      "case": {
+        "lattice": "boolean_5",
+        "mode": "count",
+        "shape": "linear",
+        "train": true
+      },
+      "threads": 8,
+      "train_iterations": 1,
+      "iterations": 2,
+      "result": 153840,
+      "single_seconds": 0.555534526,
+      "batch_seconds": 0.569410913,
+      "optimized_seconds": [
+        0.629648229,
+        0.630037719,
+        0.630984544,
+        0.623769752,
+        0.622658229
+      ],
+      "optimized_median": 0.629648229
+    },
+    {
+      "name": "boolean_5/count/cyclic/1t",
+      "case": {
+        "lattice": "boolean_5",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": true
+      },
+      "threads": 1,
+      "train_iterations": 5,
+      "iterations": 9,
+      "result": 20640,
+      "single_seconds": 0.073669269,
+      "batch_seconds": 0.364004824,
+      "optimized_seconds": [
+        0.369545668,
+        0.378358074,
+        0.374318192,
+        0.364524347,
+        0.367390699
+      ],
+      "optimized_median": 0.369545668
+    },
+    {
+      "name": "boolean_5/count/cyclic/8t",
+      "case": {
+        "lattice": "boolean_5",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": true
+      },
+      "threads": 8,
+      "train_iterations": 5,
+      "iterations": 9,
+      "result": 20640,
+      "single_seconds": 0.07490691,
+      "batch_seconds": 0.382898413,
+      "optimized_seconds": [
+        0.369031174,
+        0.362079084,
+        0.366252596,
+        0.367504312,
+        0.361648006
+      ],
+      "optimized_median": 0.366252596
+    },
+    {
+      "name": "cube4d/exists/linear/1t",
+      "case": {
+        "lattice": "cube4d",
+        "mode": "exists",
+        "shape": "linear",
+        "train": true
+      },
+      "threads": 1,
+      "train_iterations": 30,
+      "iterations": 44,
+      "result": 1,
+      "single_seconds": 0.012166933,
+      "batch_seconds": 0.351747031,
+      "optimized_seconds": [
+        0.295633192,
+        0.297027866,
+        0.314025723,
+        0.295956267,
+        0.297813618
+      ],
+      "optimized_median": 0.297027866
+    },
+    {
+      "name": "cube4d/exists/linear/8t",
+      "case": {
+        "lattice": "cube4d",
+        "mode": "exists",
+        "shape": "linear",
+        "train": true
+      },
+      "threads": 8,
+      "train_iterations": 1,
+      "iterations": 3,
+      "result": 1,
+      "single_seconds": 1.085437043,
+      "batch_seconds": 1.320652601,
+      "optimized_seconds": [
+        0.394695423,
+        0.266005264,
+        0.405681913,
+        0.395004512,
+        0.328929515
+      ],
+      "optimized_median": 0.394695423
+    },
+    {
+      "name": "int_partitions_ref_10/count/cyclic/1t",
+      "case": {
+        "lattice": "int_partitions_ref_10",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": true
+      },
+      "threads": 1,
+      "train_iterations": 16,
+      "iterations": 25,
+      "result": 540,
+      "single_seconds": 0.022657926,
+      "batch_seconds": 0.346308358,
+      "optimized_seconds": [
+        0.337763412,
+        0.332786044,
+        0.33671153,
+        0.335437072,
+        0.334805238
+      ],
+      "optimized_median": 0.335437072
+    },
+    {
+      "name": "int_partitions_ref_10/count/cyclic/8t",
+      "case": {
+        "lattice": "int_partitions_ref_10",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": true
+      },
+      "threads": 8,
+      "train_iterations": 17,
+      "iterations": 26,
+      "result": 540,
+      "single_seconds": 0.02166281,
+      "batch_seconds": 0.364690778,
+      "optimized_seconds": [
+        0.355036966,
+        0.347865746,
+        0.349807715,
+        0.345168721,
+        0.347277884
+      ],
+      "optimized_median": 0.347865746
+    },
+    {
+      "name": "fence_distributed_7/count/cyclic/1t",
+      "case": {
+        "lattice": "fence_distributed_7",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": false
+      },
+      "threads": 1,
+      "train_iterations": 1674,
+      "iterations": 2024,
+      "result": 32,
+      "single_seconds": 0.000294993,
+      "batch_seconds": 0.347543893,
+      "optimized_seconds": [
+        0.219461022,
+        0.221104372,
+        0.226291573,
+        0.221890594,
+        0.222351158
+      ],
+      "optimized_median": 0.221890594
+    },
+    {
+      "name": "fence_distributed_7/count/cyclic/8t",
+      "case": {
+        "lattice": "fence_distributed_7",
+        "mode": "count",
+        "shape": "cyclic",
+        "train": false
+      },
+      "threads": 8,
+      "train_iterations": 1649,
+      "iterations": 478,
+      "result": 32,
+      "single_seconds": 0.000307196,
+      "batch_seconds": 0.343799515,
+      "optimized_seconds": [
+        0.053908384,
+        0.053350589,
+        0.053319972,
+        0.05376741,
+        0.053538762
+      ],
+      "optimized_median": 0.053538762
+    }
+  ],
+  "profile_directory": "target/pgo/profiles-prwcwps8",
+  "worker_checks": [
+    {
+      "lattice": "boolean_5",
+      "mode": "count",
+      "shape": "linear",
+      "cap": 0,
+      "threads": 1,
+      "expected": {
+        "capped": false,
+        "count": 153840,
+        "type": "done"
+      },
+      "optimized_matches": true
+    },
+    {
+      "lattice": "boolean_5",
+      "mode": "count",
+      "shape": "linear",
+      "cap": 0,
+      "threads": 8,
+      "expected": {
+        "capped": false,
+        "count": 153840,
+        "type": "done"
+      },
+      "optimized_matches": true
+    },
+    {
+      "lattice": "boolean_5",
+      "mode": "count",
+      "shape": "cyclic",
+      "cap": 0,
+      "threads": 1,
+      "expected": {
+        "capped": false,
+        "count": 20640,
+        "type": "done"
+      },
+      "optimized_matches": true
+    },
+    {
+      "lattice": "boolean_5",
+      "mode": "count",
+      "shape": "cyclic",
+      "cap": 0,
+      "threads": 8,
+      "expected": {
+        "capped": false,
+        "count": 20640,
+        "type": "done"
+      },
+      "optimized_matches": true
+    },
+    {
+      "lattice": "cube3d",
+      "mode": "exists",
+      "shape": "linear",
+      "cap": 0,
+      "threads": 1,
+      "expected": {
+        "capped": false,
+        "count": 1,
+        "type": "done"
+      },
+      "optimized_matches": true
+    },
+    {
+      "lattice": "cube3d",
+      "mode": "exists",
+      "shape": "linear",
+      "cap": 0,
+      "threads": 8,
+      "expected": {
+        "capped": false,
+        "count": 1,
+        "type": "done"
+      },
+      "optimized_matches": true
+    },
+    {
+      "lattice": "cube3d",
+      "mode": "enumerate",
+      "shape": "linear",
+      "cap": 32,
+      "threads": 1,
+      "expected": {
+        "capped": true,
+        "count": 32,
+        "type": "done"
+      },
+      "optimized_matches": true
+    },
+    {
+      "lattice": "cube3d",
+      "mode": "enumerate",
+      "shape": "linear",
+      "cap": 32,
+      "threads": 8,
+      "expected": {
+        "capped": true,
+        "count": 32,
+        "type": "done"
+      },
+      "optimized_matches": true
+    }
+  ],
+  "profile_summary": "Instrumentation level: IR  entry_first = 0  instrument_loop_entries = 0\nTotal functions: 2498\nMaximum function count: 1169431284\nMaximum internal block count: 873453206\nTotal number of blocks: 19304\nTotal count: 9304594227"
+}

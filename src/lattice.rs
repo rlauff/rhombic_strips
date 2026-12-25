@@ -8,6 +8,7 @@
 //! `Lattice` and `Face`, so the representation (flat bridge matrix,
 //! per-level index lists, ...) can change without touching client code.
 
+use std::collections::HashMap;
 use std::fmt;
 use std::fs::read_to_string;
 
@@ -54,13 +55,62 @@ impl Face {
 // Lattice
 // ---------------------------------------------------------------------------
 
+/// Posets with more faces than this do not get a bridge matrix.
+const MAX_DENSE: usize = 2048;
+
+/// First common cover of every pair of faces that has one. Symmetric.
+enum Bridges {
+    /// Flat `n x n` matrix.
+    Dense(Vec<Option<FaceId>>),
+    /// `partners[start[i]..start[i + 1]]` are the faces with a bridge to `i`,
+    /// ascending; the bridges are at the same places in `covers`.
+    Sparse { start: Vec<usize>, partners: Vec<FaceId>, covers: Vec<FaceId> },
+}
+
+impl Bridges {
+    /// `pairs` lists `(i, j, cover)` in both orders, sorted, without repeats
+    /// of a pair.
+    fn sparse(n: usize, pairs: Vec<(FaceId, FaceId, FaceId)>) -> Self {
+        let mut start = vec![0; n + 1];
+        for &(i, _, _) in &pairs {
+            start[i + 1] += 1;
+        }
+        for i in 0..n {
+            start[i + 1] += start[i];
+        }
+        Bridges::Sparse {
+            start,
+            partners: pairs.iter().map(|p| p.1).collect(),
+            covers: pairs.iter().map(|p| p.2).collect(),
+        }
+    }
+
+    /// The bridge as a slice of length 1, or an empty slice.
+    fn get(&self, i: FaceId, j: FaceId, n: usize) -> &[FaceId] {
+        match self {
+            Bridges::Dense(matrix) => matrix[i * n + j].as_slice(),
+            Bridges::Sparse { start, partners, covers } => {
+                let row = start[i]..start[i + 1];
+                match partners[row.clone()].binary_search(&j) {
+                    Ok(k) => std::slice::from_ref(&covers[row.start + k]),
+                    Err(_) => &[],
+                }
+            }
+        }
+    }
+}
+
 pub struct Lattice {
     faces: Vec<Face>,
     /// `levels[d]` lists the ids of all faces of dimension `d`.
     levels: Vec<Vec<FaceId>>,
-    /// Flat `n x n` matrix; `bridges[i * n + j]` is the common cover of
-    /// faces `i` and `j`, if any. Symmetric.
-    bridges: Vec<Option<FaceId>>,
+    /// position of every face in its level
+    positions: Vec<usize>,
+    /// The common cover of two faces, if any.
+    bridges: Bridges,
+    /// All common covers (ascending) of the pairs `i < j` that have several.
+    /// Empty for lattices, where a common cover is unique.
+    several_bridges: HashMap<(FaceId, FaceId), Vec<FaceId>>,
     dim: usize,
 }
 
@@ -84,7 +134,9 @@ impl Lattice {
 
         // levels
         let mut levels = vec![Vec::new(); dim + 1];
+        let mut positions = Vec::with_capacity(n);
         for (i, face) in faces.iter().enumerate() {
+            positions.push(levels[face.dim].len());
             levels[face.dim].push(i);
         }
 
@@ -92,19 +144,59 @@ impl Lattice {
         // Instead of scanning all faces for every pair (O(n^2 * n)), walk the
         // downset pairs of every face once (O(sum_b deg(b)^2)).
         // Ties (several common covers) resolve to the smallest face id, as before.
-        let mut bridges = vec![None; n * n];
-        for (b, face) in faces.iter().enumerate() {
-            for (k, &i) in face.downset.iter().enumerate() {
-                for &j in &face.downset[k + 1..] {
-                    if bridges[i * n + j].is_none() {
-                        bridges[i * n + j] = Some(b);
-                        bridges[j * n + i] = Some(b);
+        let mut several_bridges: HashMap<(FaceId, FaceId), Vec<FaceId>> = HashMap::new();
+        let mut several = |i: FaceId, j: FaceId, first: FaceId, b: FaceId| {
+            let all = several_bridges.entry((i.min(j), i.max(j))).or_insert_with(|| vec![first]);
+            if all.last() != Some(&b) {
+                all.push(b);
+            }
+        };
+        let bridges = if n <= MAX_DENSE {
+            let mut matrix = vec![None; n * n];
+            for (b, face) in faces.iter().enumerate() {
+                for (k, &i) in face.downset.iter().enumerate() {
+                    for &j in &face.downset[k + 1..] {
+                        match matrix[i * n + j] {
+                            None => {
+                                matrix[i * n + j] = Some(b);
+                                matrix[j * n + i] = Some(b);
+                            }
+                            Some(first) if first != b => several(i, j, first, b),
+                            Some(_) => {}
+                        }
                     }
                 }
             }
-        }
+            Bridges::Dense(matrix)
+        } else {
+            let mut pairs = Vec::new();
+            for (b, face) in faces.iter().enumerate() {
+                for (k, &i) in face.downset.iter().enumerate() {
+                    for &j in &face.downset[k + 1..] {
+                        pairs.push((i, j, b));
+                        pairs.push((j, i, b));
+                    }
+                }
+            }
+            pairs.sort_unstable();
+            pairs.dedup();
+            let mut first: Option<(FaceId, FaceId, FaceId)> = None;
+            pairs.retain(|&(i, j, b)| match first {
+                Some((x, y, cover)) if (x, y) == (i, j) => {
+                    if i <= j {
+                        several(i, j, cover, b);
+                    }
+                    false
+                }
+                _ => {
+                    first = Some((i, j, b));
+                    true
+                }
+            });
+            Bridges::sparse(n, pairs)
+        };
 
-        Lattice { faces, levels, bridges, dim }
+        Lattice { faces, levels, positions, bridges, several_bridges, dim }
     }
 
     /// Parse a lattice file. One face per line:
@@ -190,13 +282,34 @@ impl Lattice {
         self.levels.get(d).map_or(&[], |v| v.as_slice())
     }
 
+    /// Index of a face in its [`level`](Lattice::level).
+    pub fn position(&self, id: FaceId) -> usize {
+        self.positions[id]
+    }
+
     pub fn num_levels(&self) -> usize {
         self.levels.len()
     }
 
-    /// The bridge (common cover) of two faces, if it exists.
+    /// The bridge (common cover) of two faces, if it exists. If there are
+    /// several, the one with the smallest id; see [`Lattice::all_bridges`].
     pub fn bridge(&self, f1: FaceId, f2: FaceId) -> Option<FaceId> {
-        self.bridges[f1 * self.faces.len() + f2]
+        self.bridges.get(f1, f2, self.faces.len()).first().copied()
+    }
+
+    /// All common covers of two faces, in ascending order.
+    pub fn all_bridges(&self, f1: FaceId, f2: FaceId) -> &[FaceId] {
+        if !self.several_bridges.is_empty() {
+            if let Some(all) = self.several_bridges.get(&(f1.min(f2), f1.max(f2))) {
+                return all;
+            }
+        }
+        self.bridges.get(f1, f2, self.faces.len())
+    }
+
+    /// Do any two faces have at most one common cover? True for lattices.
+    pub fn has_unique_bridges(&self) -> bool {
+        self.several_bridges.is_empty()
     }
 
     // -- hamiltonian paths on a level -----------------------------------------
@@ -409,6 +522,14 @@ impl Iterator for HamiltonianIter {
     type Item = Vec<FaceId>;
 
     fn next(&mut self) -> Option<Self::Item> {
+        self.next_unless(&|| false)
+    }
+}
+
+impl HamiltonianIter {
+    /// Like `next`, but gives up with `None` as soon as `stop`, which is
+    /// called at every step, returns true.
+    pub(crate) fn next_unless(&mut self, stop: &dyn Fn() -> bool) -> Option<Vec<FaceId>> {
         if self.finished {
             return None;
         }
@@ -424,6 +545,9 @@ impl Iterator for HamiltonianIter {
         }
 
         loop {
+            if stop() {
+                return None;
+            }
             // exhausted current start node -> advance to next one
             // (a seeded iterator owns exactly one subtree: it is done)
             if self.stack.is_empty() {

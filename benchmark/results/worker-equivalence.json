@@ -1,0 +1,81 @@
+{
+  "before": "target/pgo/before-code/pgo-strip_stream",
+  "after": "target/pgo/optimized/x86_64-unknown-linux-gnu/release/strip_stream",
+  "checks": [
+    {
+      "name": "cube2d/count/linear/1t",
+      "matches": true,
+      "exit_code": 0
+    },
+    {
+      "name": "cube2d/enumerate/linear/1t",
+      "matches": true,
+      "exit_code": 0
+    },
+    {
+      "name": "cube2d/count/cyclic/1t",
+      "matches": true,
+      "exit_code": 0
+    },
+    {
+      "name": "cube2d/enumerate/cyclic/1t",
+      "matches": true,
+      "exit_code": 0
+    },
+    {
+      "name": "cube2d/exists/linear/1t",
+      "matches": true,
+      "exit_code": 0
+    },
+    {
+      "name": "cube2d/exists/cyclic/1t",
+      "matches": true,
+      "exit_code": 0
+    },
+    {
+      "name": "cube2d/count/linear/8t",
+      "matches": true,
+      "exit_code": 0
+    },
+    {
+      "name": "cube2d/enumerate/linear/8t",
+      "matches": true,
+      "exit_code": 0
+    },
+    {
+      "name": "cube2d/count/cyclic/8t",
+      "matches": true,
+      "exit_code": 0
+    },
+    {
+      "name": "cube2d/enumerate/cyclic/8t",
+      "matches": true,
+      "exit_code": 0
+    },
+    {
+      "name": "empty-stdin",
+      "matches": true,
+      "exit_code": 1
+    },
+    {
+      "name": "malformed-json",
+      "matches": true,
+      "exit_code": 1
+    },
+    {
+      "name": "missing-fields",
+      "matches": true,
+      "exit_code": 1
+    },
+    {
+      "name": "unknown-mode",
+      "matches": true,
+      "exit_code": 1
+    },
+    {
+      "name": "cyclic-input-poset",
+      "matches": true,
+      "exit_code": 1
+    }
+  ]
+}

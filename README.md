@@ -4,6 +4,16 @@ Rhombic strips of graded posets — a Rust library with three front ends: a CLI
 (`src/main.rs`), a desktop egui explorer (`src/gui.rs`, `--interactive`), and a
 browser build (`src/web.rs` → wasm, served from `www/`, built with `./build.sh`).
 
+Native profile-guided optimization and bounded runtime comparisons are in
+[`benchmark/`](benchmark/README.md). Run `python3 benchmark/pgo.py` after
+installing `rustup component add llvm-tools-preview`.
+
+Native existence checks race several searches on all cores (`src/race.rs`).
+`--features sat` gives one of the threads to the CaDiCaL SAT solver; building
+it needs a C++ compiler and clang. If only `clang-libs` is installed, point
+bindgen to the compiler's headers:
+`BINDGEN_EXTRA_CLANG_ARGS="-I$(gcc -print-file-name=include)"`.
+
 ## Scripts
 
 The collapsible **Scripts** panel in the sidebar runs two batch jobs, both

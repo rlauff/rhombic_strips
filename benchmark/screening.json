@@ -1,0 +1,21 @@
+{
+  "description": "Initial single-search screening, unmodified release search algorithms, RAYON_NUM_THREADS=1. Times measure search only; rejection timeouts measure subprocess wall time.",
+  "toolchain": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "cpu": "AMD Ryzen 7 260 w/ Radeon 780M Graphics",
+  "measurements": [
+    {"lattice": "boolean_5", "linear_seconds": 0.757384321, "cyclic_seconds": 0.065501194},
+    {"lattice": "cube3d", "linear_seconds": 0.003850319, "cyclic_seconds": 0.000513832},
+    {"lattice": "grid_223", "linear_seconds": 0.001138061, "cyclic_seconds": 0.000182081},
+    {"lattice": "grid_224", "linear_seconds": 0.005000472, "cyclic_seconds": 0.000155962},
+    {"lattice": "fence_distributed_6", "linear_seconds": 0.000227736, "cyclic_seconds": 0.000046397},
+    {"lattice": "fence_distributed_7", "linear_seconds": 0.002191413, "cyclic_seconds": 0.000356727},
+    {"lattice": "int_partitions_ref_9", "linear_seconds": 0.011721024, "cyclic_seconds": 0.001016312},
+    {"lattice": "int_partitions_ref_10", "linear_seconds": 0.301071537, "cyclic_seconds": 0.026587768},
+    {"lattice": "prod_of_claws_33", "linear_seconds": 0.000936464, "cyclic_seconds": 0.000376515}
+  ],
+  "rejected": [
+    {"lattice": "boolean_6", "modes": ["linear", "cyclic"], "wall_timeout_seconds": 3},
+    {"lattice": "fence_distributed_9", "modes": ["linear", "cyclic"], "wall_timeout_seconds": 3},
+    {"lattice": "fence_distributed_12", "modes": ["linear", "cyclic"], "wall_timeout_seconds": 3}
+  ]
+}

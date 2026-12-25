@@ -1,0 +1,18 @@
+[
+  {"lattice": "boolean_5", "mode": "count", "shape": "linear", "train": true},
+  {"lattice": "boolean_5", "mode": "count", "shape": "cyclic", "train": true},
+  {"lattice": "cube4d", "mode": "sequential", "shape": "linear", "train": true},
+  {"lattice": "cube4d", "mode": "sequential", "shape": "cyclic", "train": true},
+  {"lattice": "cube4d", "mode": "exists", "shape": "linear", "train": true},
+  {"lattice": "int_partitions_ref_10", "mode": "count", "shape": "cyclic", "train": true},
+  {"lattice": "fence_distributed_7", "mode": "count", "shape": "cyclic", "train": false},
+  {"lattice": "pointed_n8_g255nr2", "mode": "exists", "shape": "linear", "train": true},
+  {"lattice": "pointed_n9_g3192nr6", "mode": "exists", "shape": "cyclic", "train": true},
+  {"lattice": "pointed_n7_g247cr5", "mode": "count", "shape": "linear", "train": true},
+  {"lattice": "pointed_n9_g2428nr5", "mode": "exists", "shape": "linear", "train": false},
+  {"lattice": "pointed_n9_g294nr5", "mode": "exists", "shape": "linear", "train": false},
+  {"lattice": "pointed_n9_g3132nr1", "mode": "count", "shape": "cyclic", "train": false},
+  {"lattice": "permutahedron_4", "mode": "count", "shape": "cyclic", "train": true},
+  {"lattice": "fence_distributed_11", "mode": "exists", "shape": "linear", "train": false},
+  {"lattice": "boolean_7", "mode": "exists", "shape": "cyclic", "train": false}
+]
